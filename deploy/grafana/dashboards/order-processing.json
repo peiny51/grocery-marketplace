@@ -1,0 +1,26 @@
+{
+  "uid": "marketplace-orders",
+  "title": "Marketplace order processing",
+  "schemaVersion": 39,
+  "editable": false,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Due expiry events awaiting confirmation",
+      "description": "Counts due PostgreSQL outbox events, including retries, until RabbitMQ confirms publication.",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "marketplace-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "none", "min": 0, "decimals": 0 }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "Due unconfirmed events",
+          "expr": "max(marketplace_checkout_expiry_due_unconfirmed{job=\"marketplace\"})"
+        }
+      ]
+    }
+  ]
+}

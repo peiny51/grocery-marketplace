@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;background:#f2f5f1;font-family:Arial,sans-serif;color:#172923">
+<div style="max-width:640px;margin:auto;padding:24px;background:#fff">
+    <p style="font-size:22px;font-weight:bold;color:#225a45">Marketplace</p>
+    <p style="padding:12px;background:#e8f3ec"><strong>Order received</strong> &rarr; <span th:text="${step}">Preparing</span> &rarr; Complete</p>
+    <h1 style="font-size:27px" th:text="${subject}">We received your order</h1>
+    <p><strong>Test payment confirmed.</strong> No funds were charged.</p>
+    <p th:text="${fulfilment}">Check your order for updates.</p>
+    <h2 style="font-size:20px">Order items</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="background:#f2f5f1;text-align:right">
+            <th scope="col" style="padding:8px;text-align:left">Item</th><th scope="col">Qty</th>
+            <th scope="col">Unit price</th><th scope="col" style="padding-right:8px">Amount</th>
+        </tr></thead>
+        <tbody>
+        <tr th:each="line : ${lines}">
+            <td style="padding:10px 8px;border-bottom:1px solid #e5e7eb">
+                <strong th:text="${line.name}">Product</strong><br><small th:text="|SKU ${line.sku}|">SKU</small>
+            </td>
+            <td style="padding:10px 8px;text-align:right" th:text="${line.quantity}">1</td>
+            <td style="padding:10px 8px;text-align:right" th:text="${line.unitPrice}">CA$0.00</td>
+            <td style="padding:10px 8px;text-align:right" th:text="${line.amount}">CA$0.00</td>
+        </tr>
+        </tbody>
+    </table>
+    <div style="text-align:right;margin:20px 0">
+        <p>Subtotal: <span th:text="${subtotal}">CA$0.00</span><br>
+            Delivery fee: <span th:text="${deliveryFee}">CA$0.00</span><br>
+            <strong>Order total: <span th:text="${total}">CA$0.00</span></strong></p>
+    </div>
+    <p><a th:href="${orderUrl}" style="display:inline-block;padding:12px 20px;background:#225a45;color:#fff;text-decoration:none;border-radius:6px">View order</a></p>
+</div>
+</body>
+</html>

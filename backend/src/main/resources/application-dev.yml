@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/marketplace}
+    username: ${DB_USERNAME:marketplace}
+    password: ${DB_PASSWORD:${local.dev.password:}}

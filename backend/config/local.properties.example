@@ -1,0 +1,14 @@
+# Copy to local.properties and fill in passwords for your own local database roles.
+# This file is loaded when commands run from backend; environment variables override it.
+local.dev.password=replace-with-your-development-password
+local.test.password=replace-with-your-test-password
+
+# Configure a local administrator. Use a unique password.
+marketplace.admin.username=admin
+marketplace.admin.password=
+
+# Existing local demo accounts shown when MARKETPLACE_DEMO_ENABLED=true.
+local.demo.customer.email=
+local.demo.catalog.username=
+local.demo.orders.username=
+local.demo.driver.username=

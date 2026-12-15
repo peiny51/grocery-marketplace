@@ -1,0 +1,41 @@
+backend/target/
+.idea/
+*.iml
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.*.example
+backend/config/local.properties
+*.jks
+*.keystore
+/.dist/
+/.github/modernize/
+
+.fake
+
+frontend/node_modules/
+frontend/dist/
+
+mobile/node_modules/
+mobile/www/
+
+backend/uploads/
+
+# Local Nginx logs, PID and request buffers.
+deploy/nginx/run/
+
+# Local RabbitMQ runtime, broker data and logs.
+deploy/rabbitmq/run/
+
+# Local k6 executable.
+deploy/k6/run/
+
+# Local Mailpit executable and test mailbox data.
+deploy/mailpit/run/
+
+# Local Prometheus executables and time-series data.
+deploy/prometheus/run/
+
+# Local Grafana installation, data and logs.
+deploy/grafana/run/

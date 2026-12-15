@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://127.0.0.1:5432/marketplace_test}
+    username: ${TEST_DB_USERNAME:marketplace_test}
+    password: ${TEST_DB_PASSWORD:${local.test.password:}}
+
+marketplace:
+  checkout:
+    rabbitmq:
+      enabled: false
+  search:
+    index: marketplace-products-test-v1
+    sync-enabled: false
+  images:
+    directory: target/test-product-images

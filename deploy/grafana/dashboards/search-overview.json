@@ -1,0 +1,56 @@
+{
+  "uid": "marketplace-search",
+  "title": "Marketplace search",
+  "schemaVersion": 39,
+  "editable": false,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Search requests per second",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "marketplace-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "min": 0 }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "Search requests",
+          "expr": "sum(rate(http_server_requests_seconds_count{job=\"marketplace\",uri=\"/api/products/search\",method=\"GET\"}[$__rate_interval]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Search p95 latency",
+      "description": "Server-side estimate for HTTP 200 responses.",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "marketplace-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ms", "min": 0 }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "Server p95",
+          "expr": "1000 * histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"marketplace\",uri=\"/api/products/search\",method=\"GET\",status=\"200\"}[$__rate_interval])))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Search HTTP 5xx",
+      "gridPos": { "x": 0, "y": 9, "w": 24, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "marketplace-prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps", "min": 0 }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "legendFormat": "Server errors",
+          "expr": "sum(rate(http_server_requests_seconds_count{job=\"marketplace\",uri=\"/api/products/search\",method=\"GET\",status=~\"5..\"}[$__rate_interval])) or (0 * sum(rate(http_server_requests_seconds_count{job=\"marketplace\",uri=\"/api/products/search\",method=\"GET\"}[$__rate_interval])))"
+        }
+      ]
+    }
+  ]
+}

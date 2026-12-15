@@ -1,0 +1,10 @@
+// Configure the Element Plus palette before loading its component styles.
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': #245e45,
+    ),
+  )
+);
+
+@use 'element-plus/theme-chalk/src/index.scss' as *;
