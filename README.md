@@ -1,4 +1,4 @@
-# Marketplace
+# Grocery Marketplace
 
 A single-store grocery platform built with Java 21, Spring Boot, PostgreSQL, and Vue 3. Shoppers can browse products, build a guest cart, schedule delivery or pickup, and pay through a simulator or Stripe test mode. Staff manage the catalog and fulfill orders from role-specific dashboards.
 
